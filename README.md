@@ -3495,6 +3495,11 @@ $notes = CreditNote::create([
                 "value" => "scheduled"
             ])
         ],
+        "templateReplacements" => new CreditNote\TemplateReplacements([
+            "guarantorName" => "Jon Snow",
+            "guarantorTaxId" => "012.345.678-90",
+            "guarantorAddress" => "Av. Paulista, 200 - Bela Vista - Sao Paulo, SP"
+        ]),
         "rebateAmount" => 0,
         "tags" => [
             'War supply',
@@ -3516,6 +3521,8 @@ foreach($notes as $note){
 ```
 
 **Note**: Instead of using CreditNote objects, you can also pass each element in dictionary format
+
+**Note**: templateReplacements is optional and its keys depend on your contract template. Pass a `CreditNote\TemplateReplacements` object or an associative array, with the camelCase name of each placeholder. Keys with a null value are not sent.
 
 ## Query CreditNotes
 
