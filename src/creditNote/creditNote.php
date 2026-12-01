@@ -8,6 +8,7 @@ use StarkCore\Utils\Resource;
 use StarkCore\Utils\StarkDate;
 use StarkInfra\CreditNote\Invoice;
 use StarkInfra\CreditNote\Rule;
+use StarkInfra\CreditNote\TemplateReplacements;
 
 
 class CreditNote extends Resource
@@ -33,6 +34,7 @@ class CreditNote extends Resource
     public $tags;
     public $expiration;
     public $rules;
+    public $templateReplacements;
     public $amount;
     public $documentId;
     public $status;
@@ -79,6 +81,7 @@ class CreditNote extends Resource
         - tags [array of strings, default []]: list of strings for reference when searching for CreditNotes. ex: ["employees", "monthly"]
         - expiration [DateTinterval or integer, default 604800 (7 days)]: time interval in seconds between scheduled date and expiration date.
         - rules [array of CreditNote\Rule objects, default []]: list of CreditNote\Rule objects for modifying transfer behavior. ex: [CreditNote\Rule(["key" => "invoiceCreationMode", "value" => "scheduled"])]
+        - templateReplacements [CreditNote\TemplateReplacements object or associative array, default null]: values that fill the placeholders of the contract template, keyed by camelCase placeholder name. Keys with a null value are not sent. ex: new CreditNote\TemplateReplacements(["guarantorName" => "Jon Snow", "guarantorTaxId" => "012.345.678-90"])
 
     ## Attributes (return-only):
         - id [string]: unique id returned when the CreditNote is created. ex: "5656565656565656"
@@ -117,6 +120,10 @@ class CreditNote extends Resource
         $this-> tags = Checks::checkParam($params, "tags");
         $this-> expiration = Checks::checkParam($params, "expiration");
         $this-> rules = CreditNote::parseRules(Checks::checkParam($params, "rules"));
+        if (array_key_exists("templateReplacements", $params) && is_null($params["templateReplacements"])) {
+            unset($params["templateReplacements"]);
+        }
+        $this-> templateReplacements = CreditNote::parseTemplateReplacements(Checks::checkParam($params, "templateReplacements"));
         $this-> amount = Checks::checkParam($params, "amount");
         $this-> documentId = Checks::checkParam($params, "documentId");
         $this-> status = Checks::checkParam($params, "status");
@@ -174,6 +181,32 @@ class CreditNote extends Resource
             array_push($parsedRules, $parsedRule($rule));
         }
         return $parsedRules;
+    }
+
+    public static function parseTemplateReplacements($templateReplacements) {
+        if ($templateReplacements instanceof TemplateReplacements) {
+            return CreditNote::hasValueToSend(get_object_vars($templateReplacements)) ? $templateReplacements : null;
+        }
+        if (is_array($templateReplacements)) {
+            if ($templateReplacements && array_is_list($templateReplacements)) {
+                throw new \Exception("templateReplacements must map placeholder names to values, got a list");
+            }
+            return CreditNote::hasValueToSend($templateReplacements) ? new TemplateReplacements($templateReplacements) : null;
+        }
+        if (is_null($templateReplacements)) {
+            return null;
+        }
+        throw new \Exception("templateReplacements must be a CreditNote\\TemplateReplacements, an array or null, got " . gettype($templateReplacements));
+    }
+
+    // The API rejects an empty map and the core drops null values, so a map with nothing to send is the same as none.
+    private static function hasValueToSend($values) {
+        foreach ($values as $value) {
+            if (is_array($value) ? CreditNote::hasValueToSend($value) : !is_null($value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static function parsePayment($payment, $paymentType)
