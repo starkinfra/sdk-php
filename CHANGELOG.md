@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Changed
+- nominalAmount and amount parameters to conditionally required to CreditNotePreview sub-resource
 
 ## [0.21.0] - 2026-12-01
 ### Added
