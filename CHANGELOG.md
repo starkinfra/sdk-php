@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+
+## [0.21.0] - 2026-12-01
 ### Added
 - templateReplacements parameter to CreditNote, to fill the placeholders of the contract template
 - CreditNote\TemplateReplacements sub-resource, which keeps every key sent or returned by the API. A raw associative array is still accepted and sends the same payload
