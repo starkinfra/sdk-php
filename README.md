@@ -1012,7 +1012,7 @@ $request = listen();  # this is your handler to listen for authorization request
 
 $token = IssuingToken::parse(
     $request->content, 
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 
 # after parsing you should analyse the authorization request and then respond
@@ -1058,7 +1058,7 @@ $request = listen();  # this is the method you made to get the events posted to 
 
 $token = IssuingToken::parse(
     $request->content, 
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 ```
 
@@ -1193,7 +1193,7 @@ $request = listen();  # this is your handler to listen for authorization request
 
 $purchase = IssuingPurchase::parse(
     $request->content, 
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 
 # after parsing you should analyse the authorization request and then respond
@@ -1679,7 +1679,7 @@ $request = listen();  # this is your handler to listen for authorization request
 
 $request = PixRequest::parse(
     $request->content, 
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 
 # after parsing you should analyse the authorization request and then respond
@@ -1804,7 +1804,7 @@ $request = listen();  # this is your handler to listen for authorization request
 
 $reversal = PixReversal::parse(
     $request->content, 
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 
 # after parsing you should analyse the authorization request and then respond
@@ -2667,7 +2667,7 @@ $request = listen();  # this is the method you made to get the read requests pos
 
 $uuid = DynamicBrcode::verify(
     $request->content, 
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 ```
 
@@ -2687,7 +2687,7 @@ $request = listen();  # this is the method you made to get the read requests pos
 
 $uuid = DynamicBrcode::verify(
     getUuid($request->url),  # you should implement this method to extract the UUID from the request's URL
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 
 $invoice = getInvoice($uuid); # you should implement this method to get information on the BR code from its uuid
@@ -2729,7 +2729,7 @@ $request = listen();  # this is the method you made to get the read requests pos
 
 $uuid = DynamicBrcode::verify(
     getUuid($request->url),  # you should implement this method to extract the uuid from the request's URL
-    $request->headers["Digital-Signature"]
+    array_change_key_case($request->headers)["digital-signature"]
 );
 
 $invoice = getInvoice($uuid); # you should implement this method to get the information of the BR code from its uuid
@@ -4553,7 +4553,7 @@ use StarkInfra\Event;
 
 $response = listen()  # this is the method you made to get the events posted to your webhook
 
-$event = Event::parse($response->content, $response->headers["Digital-Signature"]);
+$event = Event::parse($response->content, array_change_key_case($response->headers)["digital-signature"]);
 
 if ($event->subscription == "pix-request.in"){
     print_r($event->log->request);
