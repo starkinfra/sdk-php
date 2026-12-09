@@ -101,6 +101,7 @@ include_once("pixRequestLog.php");
 include_once("pixReversal.php"); 
 include_once("pixReversalLog.php");
 include_once("pixStatement.php");
+include_once("publicKey.php");
 include_once("staticBrcode.php");
 include_once("webhook.php");
 include_once("request.php");
