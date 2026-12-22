@@ -28,7 +28,7 @@ class RecordingHttps
     public function stream_open($path, $mode, $options, &$openedPath)
     {
         $http = stream_context_get_options($this->context)["http"];
-        self::$requests[] = ["url" => $path, "method" => $http["method"], "body" => $http["content"] ?? null];
+        self::$requests[] = ["url" => $path, "method" => $http["method"], "body" => $http["content"] ?? null, "header" => $http["header"]];
         return true;
     }
 

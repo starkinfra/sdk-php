@@ -6,6 +6,7 @@ include_once("tests/utils/rule.php");
 include_once("tests/utils/dynamicBrcode.php");
 include_once("tests/utils/ledger.php");
 include_once("tests/utils/ledgerTransaction.php");
+include_once("tests/utils/user.php");
 
 
 $projectId = $_SERVER["SANDBOX_INFRA_ID"];
@@ -43,6 +44,7 @@ include_once("individualIdentityLog.php");
 include_once("issuingBalance.php");
 include_once("issuingCard.php");
 include_once("issuingCardWithoutHolder.php");
+include_once("apiClient.php");
 include_once("issuingCardLog.php");
 include_once("issuingDesign.php");
 include_once("issuingEmbossingKit.php");
